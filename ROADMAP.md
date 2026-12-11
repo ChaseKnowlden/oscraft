@@ -6,8 +6,8 @@ QEMU with OVMF, a serial console, and virtio devices.
 ## Bootstrap policy
 
 Build the loader, kernel, libc, assembler, linker, binary utilities, and C
-compiler in Rust. Keep Linux and its headers, GRUB, Glibc, GNU Binutils, GCC,
-and their runtimes out of Oscraft builds and releases.
+compiler in Rust. Keep Linux, GRUB, Glibc, GNU Binutils, GCC, and their
+runtimes out of Oscraft builds and releases.
 
 Use a pinned Rust toolchain with LLVM and bundled LLD on macOS or Linux,
 matching the development hosts for oscraft-binutils.
