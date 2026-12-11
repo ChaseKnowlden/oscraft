@@ -9,7 +9,8 @@ Build the loader, kernel, libc, assembler, linker, binary utilities, and C
 compiler in Rust. Keep Linux and its headers, GRUB, Glibc, GNU Binutils, GCC,
 and their runtimes out of Oscraft builds and releases.
 
-Start with a pinned Windows MSVC-hosted Rust toolchain, LLVM, and bundled LLD.
+Use a pinned Rust toolchain with LLVM and bundled LLD on macOS or Linux,
+matching the development hosts for oscraft-binutils.
 Move target linking and object tooling to Oscraft as they mature. Keep upstream
 rustc and LLVM through the native Rust bootstrap. Define an Oscraft ABI and add
 POSIX source interfaces as ports require them. Use
@@ -20,7 +21,7 @@ reference for build sequencing and port dependencies.
 
 | Milestone | Scope | Done when |
 | --- | --- | --- |
-| M0 · Reproducible build | Pin host tools and QEMU/OVMF. Add build, image, and test commands with serial log capture. | A clean Windows checkout passes host tests and produces reproducible build fixtures. |
+| M0 · Reproducible build | Pin host tools and QEMU/OVMF. Add build, image, and test commands with serial log capture. | A clean checkout on macOS or Linux passes host tests and produces reproducible build fixtures. |
 | M1 · Boot | Load the ELF kernel from the EFI System Partition with the original UEFI loader and the versioned boot ABI. Set up early memory, exceptions, and serial output. | OVMF boots the kernel, reports a deliberate exception, and shuts down the VM. |
 | M2 · Static userspace | Add isolated address spaces, scheduling, syscalls, static ELF execution, an initramfs, and a serial shell. | A shell pipeline runs and its processes are reaped. |
 | M3 · Original SDK | Build the x86-64 assembler, ELF and PE linker, binary utilities, C compiler, libc, and target sysroot. | Oscraft tools link the bootable kernel and build a C program that runs in the guest. |
