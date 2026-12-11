@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "lfs-linux-headers"
+name = "oscraft-abi"
 version = "0.1.0"

@@ -1,13 +1,17 @@
 # oscraft
 
-## LFS Linux API headers
+## Boot ABI
 
-The standalone `lfs-linux-headers` command implements [LFS systemd §5.4](https://www.linuxfromscratch.org/lfs/view/systemd/chapter05/linux-headers.html) for an x86-64 LFS sysroot. It is a host-side tool and is independent of the native Oscraft build.
-
-On an LFS build host with Cargo, GNU Make, and the kernel's host build prerequisites, run the command with an unpacked Linux source tree and an existing LFS root directory.
+The `oscraft-abi` crate provides freestanding Rust types for the x86-64 UEFI loader-to-kernel handoff. The same schema generates a C11 header for consumers of that interface.
 
 ```sh
-cargo run -- /path/to/linux-source "$LFS"
+cargo build --lib
+mkdir -p target/sysroot/usr/include/oscraft
+cargo run --quiet --bin oscraft-headers > target/sysroot/usr/include/oscraft/boot.h
 ```
 
-Use a source tree dedicated to this operation. The command runs the kernel's `mrproper` and `headers` targets in place, removes generated files other than headers from the export tree, and merges the resulting directories into `$LFS/usr/include`.
+For revision 1, the loader sets `size` to the byte size of `BootHandoff` and `revision` to `BOOT_ABI_REVISION`. The memory map address points to `memory_map_count` records, spaced `memory_map_entry_size` bytes apart. Use the size of `MemoryRegion` for that stride and set each record's `reserved` field to zero. Region lengths are in bytes.
+
+Addresses are physical byte addresses. A zero framebuffer, ACPI RSDP, or initramfs address indicates that the corresponding data is absent. An absent initramfs also has a zero size. The framebuffer address points to a `Framebuffer` descriptor. Its stride is measured in bytes and its pixel format describes channel order in memory.
+
+The generated header checks the size, alignment, and field offsets of every record against the Rust layout when compiled.
